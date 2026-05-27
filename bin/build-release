@@ -166,7 +166,7 @@ tstart=${_RET}
 # Stage 1: DOWNLOAD
 logevent "start download" -
 brtgz="buildroot-${BR_VER}.tar.gz"
-dl "http://buildroot.uclibc.org/downloads/$brtgz" "download/$brtgz"
+dl "https://buildroot.org/downloads/$brtgz" "download/$brtgz"
 logevent "end download"
 
 logevent "start unpack" -
@@ -249,14 +249,14 @@ for arch in ${ARCHES}; do
     format=$(get_grub_format "$arch")
     size=$(get_img_size "$arch")
     logevent "start bundling $arch" -
-    sudo ./bin/bundle -v ${size:+--size=$size} --arch="$arch" \
+    ./bin/bundle -v ${size:+--size=$size} --arch="$arch" \
         "$OUT/build/$arch/rootfs.tar" \
         ./download/kernel-$arch.tar.gz ./download/grub-${format}-$arch.tar.gz \
         "$OUT/stage/$arch";
     logevent "end bundling $arch"
 done
 
-sudo chown -R $USER:$USER "$OUT/stage"
+chown -R ${USER:-root}:${USER:-root} "$OUT/stage" 2>/dev/null || true
 
 logevent "start generating lxd.tar.xz for ${ARCHES}" -
 for arch in ${ARCHES}; do
